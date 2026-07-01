@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHOOTS Cafe</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="https://kit.fontawesome.com/4b5b8b9b6d.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+
+    <!-- شاشة البداية -->
+    <div id="loader">
+        <h1>SHOOTS Cafe</h1>
+    </div>
+
+    <!-- الفيديو -->
+    <header class="hero">
+
+        <video autoplay muted loop playsinline>
+            <source src="assets/videos/hero.mp4" type="video/mp4">
+        </video>
+
+        <div class="overlay"></div>
+
+        <!-- القائمة -->
+        <nav>
+
+            <h2>SHOOTS Cafe</h2>
+
+            <div class="nav-buttons">
+
+                <button id="langBtn">
+                    العربية | EN
+                </button>
+
+                <a href="#menu">المنيو</a>
+
+                <a href="#reviews">التقييمات</a>
+
+                <a href="#contact">تواصل</a>
+
+            </div>
+
+        </nav>
+
+        <!-- المحتوى -->
+
+        <div class="hero-content">
+
+            <h1>SHOOTS Cafe</h1>
+
+            <p>
+                Coffee • Desserts • Shisha
+            </p>
+
+            <span>
+                مفتوح 24 ساعة
+            </span>
+
+            <div class="hero-buttons">
+
+                <a class="menu-btn" href="#menu">
+                    عرض المنيو
+                </a>
+
+                <a class="whatsapp-btn"
+                    href="https://wa.me/201110359288">
+
+                    واتساب
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <!-- المنيو -->
+
+    <section id="menu">
+
+        <h2>المنيو</h2>
+
+        <div class="category">
+
+            <h3>الفريشات</h3>
+
+            <div class="item">
+                <span>مانجا</span>
+                <span>80 ج.م</span>
+            </div>
+
+            <div class="item">
+                <span>جوافة</span>
+                <span>70 ج.م</span>
+            </div>
+
+            <div class="item">
+                <span>بطيخ</span>
+                <span>85 ج.م</span>
+            </div>
+
+            <div class="item">
+                <span>فراولة</span>
+                <span>80 ج.م</span>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- التقييمات -->
+
+    <section id="reviews">
+
+        <h2>تقييمات العملاء</h2>
+
+        <div id="reviewsContainer">
+
+        </div>
+
+    </section>
+
+    <!-- التواصل -->
+
+    <section id="contact">
+
+        <h2>تواصل معنا</h2>
+
+        <p>
+            📍 تقاطع مصطفى النحاس × شارع الطيران
+        </p>
+
+        <p>
+            مدينة نصر - الحي السابع
+        </p>
+
+        <p>
+            🕓 مفتوح 24 ساعة
+        </p>
+
+        <a href="https://maps.app.goo.gl/qPhQsWcHSLTNQW2J6">
+            الموقع على الخريطة
+        </a>
+
+        <a href="https://www.tiktok.com/@shoots.cafe3">
+            TikTok
+        </a>
+
+    </section>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Cairo',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#080808;
+color:#fff;
+overflow-x:hidden;
+}
+
+#loader{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100vh;
+background:#000;
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:9999;
+animation:hideLoader 3s forwards;
+}
+
+#loader h1{
+font-size:50px;
+letter-spacing:3px;
+color:#b400ff;
+text-shadow:0 0 20px #b400ff;
+}
+
+@keyframes hideLoader{
+90%{opacity:1;}
+100%{
+opacity:0;
+visibility:hidden;
+}
+}
+
+.hero{
+height:100vh;
+position:relative;
+overflow:hidden;
+}
+
+.hero video{
+position:absolute;
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.overlay{
+position:absolute;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.60);
+backdrop-filter:blur(3px);
+}
+
+nav{
+position:absolute;
+top:0;
+width:100%;
+padding:20px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+z-index:10;
+}
+
+nav h2{
+font-size:32px;
+color:#fff;
+}
+
+.nav-buttons{
+display:flex;
+gap:18px;
+align-items:center;
+}
+
+.nav-buttons a,
+.nav-buttons button{
+
+background:rgba(255,255,255,.1);
+
+color:#fff;
+
+padding:10px 18px;
+
+border-radius:30px;
+
+text-decoration:none;
+
+border:1px solid rgba(255,255,255,.15);
+
+cursor:pointer;
+
+transition:.4s;
+
+}
+
+.nav-buttons a:hover,
+.nav-buttons button:hover{
+
+background:#b400ff;
+
+}
+
+.hero-content{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+text-align:center;
+z-index:5;
+}
+
+.hero-content h1{
+font-size:72px;
+font-weight:800;
+}
+
+.hero-content p{
+font-size:25px;
+margin:15px 0;
+}
+
+.hero-content span{
+
+display:inline-block;
+
+margin-bottom:25px;
+
+background:#b400ff;
+
+padding:10px 25px;
+
+border-radius:30px;
+
+}
+
+.hero-buttons{
+
+display:flex;
+
+justify-content:center;
+
+gap:15px;
+
+}
+
+.hero-buttons a{
+
+text-decoration:none;
+
+padding:15px 35px;
+
+border-radius:40px;
+
+font-size:18px;
+
+transition:.4s;
+
+}
+
+.menu-btn{
+
+background:#b400ff;
+
+color:#fff;
+
+}
+
+.whatsapp-btn{
+
+background:#00c853;
+
+color:#fff;
+
+}
+
+.hero-buttons a:hover{
+
+transform:translateY(-5px);
+
+}
+
+section{
+
+padding:80px 8%;
+
+}
+
+section h2{
+
+font-size:45px;
+
+margin-bottom:40px;
+
+text-align:center;
+
+}
+
+.category{
+
+background:#111;
+
+border-radius:20px;
+
+padding:25px;
+
+margin-bottom:30px;
+
+box-shadow:0 0 20px rgba(180,0,255,.15);
+
+}
+
+.category h3{
+
+font-size:30px;
+
+margin-bottom:20px;
+
+color:#b400ff;
+
+}
+
+.item{
+
+display:flex;
+
+justify-content:space-between;
+
+padding:18px 0;
+
+border-bottom:1px solid #2b2b2b;
+
+font-size:20px;
+
+}
+
+.item:last-child{
+
+border:none;
+
+}
+
+#reviews{
+
+background:#0d0d0d;
+
+}
+
+#reviewsContainer{
+
+display:grid;
+
+gap:20px;
+
+}
+
+.review{
+
+background:#1b1b1b;
+
+padding:20px;
+
+border-radius:15px;
+
+}
+
+#contact{
+
+text-align:center;
+
+}
+
+#contact a{
+
+display:inline-block;
+
+margin:12px;
+
+padding:14px 30px;
+
+background:#b400ff;
+
+color:#fff;
+
+text-decoration:none;
+
+border-radius:30px;
+
+transition:.3s;
+
+}
+
+#contact a:hover{
+
+transform:scale(1.05);
+
+}
+
+@media(max-width:768px){
+
+.hero-content h1{
+
+font-size:42px;
+
+}
+
+.hero-content p{
+
+font-size:18px;
+
+}
+
+nav{
+
+flex-direction:column;
+
+gap:15px;
+
+}
+
+.nav-buttons{
+
+flex-wrap:wrap;
+
+justify-content:center;
+
+}
+
+.hero-buttons{
+
+flex-direction:column;
+
+}
+
+section h2{
+
+font-size:32px;
+
+}
+
+.item{
+
+font-size:16px;
+
+}
+
+}// شاشة البداية
+window.addEventListener("load", () => {
+    const loader = document.getElementById("loader");
+
+    setTimeout(() => {
+        loader.style.display = "none";
+    }, 3000);
+});
+
+// زر تغيير اللغة
+let currentLang = "ar";
+
+const translations = {
+    ar: {
+        menu: "عرض المنيو",
+        reviews: "التقييمات",
+        contact: "تواصل",
+        open: "مفتوح 24 ساعة",
+        slogan: "قهوة • حلويات • شيشة"
+    },
+
+    en: {
+        menu: "Menu",
+        reviews: "Reviews",
+        contact: "Contact",
+        open: "Open 24 Hours",
+        slogan: "Coffee • Desserts • Shisha"
+    }
+};
+
+document.getElementById("langBtn").onclick = function () {
+
+    currentLang = currentLang === "ar" ? "en" : "ar";
+
+    document.documentElement.lang = currentLang;
+    document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
+
+    const t = translations[currentLang];
+
+    document.querySelector(".menu-btn").innerHTML = t.menu;
+
+    document.querySelector('a[href="#reviews"]').innerHTML = t.reviews;
+
+    document.querySelector('a[href="#contact"]').innerHTML = t.contact;
+
+    document.querySelector(".hero-content span").innerHTML = t.open;
+
+    document.querySelector(".hero-content p").innerHTML = t.slogan;
+};
+
+// ظهور العناصر أثناء النزول
+const observer = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+            entry.target.style.opacity = "1";
+            entry.target.style.transform = "translateY(0px)";
+
+        }
+
+    });
+
+}, {
+    threshold: 0.2
+});
+
+document.querySelectorAll("section").forEach(section => {
+
+    section.style.opacity = "0";
+    section.style.transform = "translateY(60px)";
+    section.style.transition = "1s";
+
+    observer.observe(section);
+
+});
+
+// تقييمات تجريبية
+const reviews = [
+    {
+        name: "محمد",
+        stars: "★★★★★",
+        comment: "أفضل كافيه في مدينة نصر ❤️"
+    },
+    {
+        name: "أحمد",
+        stars: "★★★★★",
+        comment: "الخدمة ممتازة والمكان رايق جدًا."
+    },
+    {
+        name: "سارة",
+        stars: "★★★★☆",
+        comment: "الوافل رائع والمنيو متنوع."
+    }
+];
+
+const reviewsContainer = document.getElementById("reviewsContainer");
+
+reviews.forEach(review => {
+
+    reviewsContainer.innerHTML += `
+    <div class="review">
+        <h3>${review.name}</h3>
+        <p style="color:gold">${review.stars}</p>
+        <p>${review.comment}</p>
+    </div>
+    `;
+
+});
